@@ -78,6 +78,7 @@ const AdminEmprendimientosPage: React.FC = () => {
   };
 
   const handleCambiarEstado = async (emp: EmprendimientoResponse) => {
+    setError(null);
     setTrabajando(emp.idEmprendimiento);
     try {
       const nuevoId = emp.nombreEstado === 'ACTIVO' ? ESTADO_INACTIVO : ESTADO_ACTIVO;
@@ -93,6 +94,7 @@ const AdminEmprendimientosPage: React.FC = () => {
   };
 
   const handleToggleDestacado = async (emp: EmprendimientoResponse) => {
+    setError(null);
     setTrabajando(emp.idEmprendimiento);
     try {
       const updated = await emprendimientoApi.toggleDestacado(emp.idEmprendimiento, !emp.destacado);

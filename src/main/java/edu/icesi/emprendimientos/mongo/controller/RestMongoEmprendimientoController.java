@@ -78,7 +78,7 @@ public class RestMongoEmprendimientoController {
         return ResponseEntity.noContent().build();
     }
 
-    @PatchMapping("/{id}/estado")
+    @PostMapping("/{id}/estado")
     public ResponseEntity<EmprendimientoResponseDTO> cambiarEstado(@PathVariable Integer id,
                                                                     @RequestParam Integer idEstado) {
         return empRepo.findByIdEmprendimientoSql(id).map(e -> {
@@ -88,7 +88,7 @@ public class RestMongoEmprendimientoController {
         }).orElse(ResponseEntity.notFound().build());
     }
 
-    @PatchMapping("/{id}/destacado")
+    @PostMapping("/{id}/destacado")
     public ResponseEntity<EmprendimientoResponseDTO> toggleDestacado(@PathVariable Integer id,
                                                                        @RequestParam Boolean destacado) {
         return empRepo.findByIdEmprendimientoSql(id).map(e -> {

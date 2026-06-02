@@ -93,7 +93,7 @@ const EmprendimientoDetailPage: React.FC = () => {
               <p style={{ fontWeight: 600 }}>Este emprendimiento aún no tiene productos</p>
             </div>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 20 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 20 }}>
               {productos.map((p) => (
                 <div key={p.idProducto}>
                   <ProductoCard producto={p} emprendimiento={emprendimiento ?? undefined} />

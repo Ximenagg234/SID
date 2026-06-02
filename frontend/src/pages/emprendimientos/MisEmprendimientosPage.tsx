@@ -74,7 +74,7 @@ const MisEmprendimientosPage: React.FC = () => {
       )}
 
       {emprendimientos.length > 0 && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 24 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 24, width: '100%' }}>
           {emprendimientos.map((emp) => (
             <EmprendimientoCard
               key={emp.idEmprendimiento}

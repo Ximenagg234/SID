@@ -93,92 +93,48 @@ const MarketplacePage: React.FC = () => {
             />
           </div>
 
-          <div style={{ display: 'flex', gap: 24, alignItems: 'flex-start' }}>
-            {/* Sidebar de filtros */}
-            <aside style={{ width: 160, flexShrink: 0 }}>
-              <div className="card" style={{ padding: 16, position: 'sticky', top: 24 }}>
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 6,
-                    fontSize: 10.5,
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.9px',
-                    color: 'var(--text-muted)',
-                    marginBottom: 12,
-                  }}
-                >
-                  <SlidersHorizontal size={11} />
-                  Categoría
-                </div>
-
+          {/* Filtros de categoría — barra horizontal */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 20 }}>
+            <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+              <SlidersHorizontal size={12} style={{ display: 'inline', marginRight: 4 }} />
+              Categoría:
+            </span>
+            {['Todos', ...categoriasDisponibles].map((cat) => {
+              const activo = cat === 'Todos' ? categoriaSeleccionada === null : categoriaSeleccionada === cat;
+              return (
                 <button
-                  onClick={() => setCategoriaSeleccionada(null)}
+                  key={cat}
+                  onClick={() => setCategoriaSeleccionada(cat === 'Todos' ? null : cat)}
                   style={{
-                    width: '100%', textAlign: 'left', padding: '8px 12px',
-                    borderRadius: 'var(--radius-sm)', fontSize: 13, border: 'none', cursor: 'pointer',
-                    marginBottom: 4,
-                    background: categoriaSeleccionada === null ? 'var(--primary-bg)' : 'transparent',
-                    color: categoriaSeleccionada === null ? 'var(--primary)' : 'var(--text-muted)',
-                    fontWeight: categoriaSeleccionada === null ? 700 : 500,
+                    padding: '6px 14px', borderRadius: 999, fontSize: 12.5, border: '1.5px solid',
+                    cursor: 'pointer', fontWeight: activo ? 700 : 500,
+                    background: activo ? 'var(--primary)' : 'white',
+                    borderColor: activo ? 'var(--primary)' : 'var(--border)',
+                    color: activo ? 'white' : 'var(--text-muted)',
+                    transition: 'all 0.15s',
                   }}
                 >
-                  Todos
+                  {cat}
                 </button>
+              );
+            })}
+          </div>
 
-                {categoriasDisponibles.map((cat) => (
-                  <button
-                    key={cat}
-                    onClick={() => setCategoriaSeleccionada(cat)}
-                    style={{
-                      width: '100%', textAlign: 'left', padding: '8px 12px',
-                      borderRadius: 'var(--radius-sm)', fontSize: 13, border: 'none', cursor: 'pointer',
-                      marginBottom: 4,
-                      background: categoriaSeleccionada === cat ? 'var(--primary-bg)' : 'transparent',
-                      color: categoriaSeleccionada === cat ? 'var(--primary)' : 'var(--text-muted)',
-                      fontWeight: categoriaSeleccionada === cat ? 700 : 500,
-                    }}
-                  >
-                    {cat}
-                  </button>
-                ))}
-
-                {categoriasDisponibles.length === 0 && (
-                  <p style={{ fontSize: 12, color: 'var(--text-muted)', paddingLeft: 12 }}>
-                    Sin categorías
-                  </p>
+          {/* Contador y grid de productos — ancho completo */}
+          <div style={{ width: '100%' }}>
+              <p style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 16 }}>
+                <strong style={{ color: 'var(--text)' }}>{filtrados.length}</strong>{' '}
+                producto{filtrados.length !== 1 ? 's' : ''} encontrado{filtrados.length !== 1 ? 's' : ''}
+                {categoriaSeleccionada && (
+                  <span>
+                    {' '}en <strong style={{ color: 'var(--primary)' }}>{categoriaSeleccionada}</strong>
+                    <button onClick={() => setCategoriaSeleccionada(null)}
+                      style={{ marginLeft: 8, fontSize: 11, color: 'var(--danger)', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}>
+                      ✕ quitar
+                    </button>
+                  </span>
                 )}
-              </div>
-            </aside>
-
-            {/* Grid de productos */}
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  marginBottom: 20,
-                }}
-              >
-                <p style={{ fontSize: 13, color: 'var(--text-muted)' }}>
-                  <strong style={{ color: 'var(--text)' }}>{filtrados.length}</strong>{' '}
-                  producto{filtrados.length !== 1 ? 's' : ''} encontrado{filtrados.length !== 1 ? 's' : ''}
-                  {categoriaSeleccionada && (
-                    <span>
-                      {' '}en <span style={{ color: 'var(--primary)', fontWeight: 600 }}>{categoriaSeleccionada}</span>
-                      <button
-                        onClick={() => setCategoriaSeleccionada(null)}
-                        style={{ marginLeft: 8, fontSize: 11, color: 'var(--danger)', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}
-                      >
-                        ✕ quitar filtro
-                      </button>
-                    </span>
-                  )}
-                </p>
-              </div>
+              </p>
 
               {filtrados.length === 0 ? (
                 <div
@@ -202,7 +158,7 @@ const MarketplacePage: React.FC = () => {
                 <div
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
+                    gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
                     gap: 20,
                   }}
                 >
@@ -215,7 +171,6 @@ const MarketplacePage: React.FC = () => {
                   ))}
                 </div>
               )}
-            </div>
           </div>
         </>
       )}
