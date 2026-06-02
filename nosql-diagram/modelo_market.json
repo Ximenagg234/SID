@@ -1,0 +1,373 @@
+{
+  "collections": {
+    "Sid.Calificaciones": {
+      "ns": "Sid.Calificaciones",
+      "jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "comentario",
+          "created_at",
+          "emprendimiento_id",
+          "fecha",
+          "id_calificacion_sql",
+          "id_emprendimiento_sql",
+          "id_pedido_sql",
+          "puntuacion",
+          "usuario"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "comentario": {
+            "bsonType": "string"
+          },
+          "created_at": {
+            "bsonType": "date"
+          },
+          "emprendimiento_id": {
+            "bsonType": "objectId"
+          },
+          "fecha": {
+            "bsonType": "date"
+          },
+          "id_calificacion_sql": {
+            "bsonType": "int"
+          },
+          "id_emprendimiento_sql": {
+            "bsonType": "int"
+          },
+          "id_pedido_sql": {
+            "bsonType": "int"
+          },
+          "puntuacion": {
+            "bsonType": "int"
+          },
+          "usuario": {
+            "bsonType": "object",
+            "properties": {
+              "id_usuario_sql": {
+                "bsonType": "int"
+              },
+              "nombre_usuario": {
+                "bsonType": "string"
+              }
+            },
+            "required": [
+              "id_usuario_sql",
+              "nombre_usuario"
+            ]
+          }
+        }
+      }
+    },
+    "Sid.Emprendimientos": {
+      "ns": "Sid.Emprendimientos",
+      "jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "categoria",
+          "created_at",
+          "descripcion",
+          "emprendedor",
+          "estado",
+          "id_emprendimiento_sql",
+          "logo_url",
+          "metricas",
+          "nombre",
+          "nombre_emprendimiento",
+          "productos",
+          "semestre",
+          "ultimas_calificaciones",
+          "updated_at"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "categoria": {
+            "bsonType": "object",
+            "properties": {
+              "id_categoria_sql": {
+                "bsonType": "int"
+              },
+              "nombre": {
+                "bsonType": "string"
+              }
+            },
+            "required": [
+              "id_categoria_sql",
+              "nombre"
+            ]
+          },
+          "created_at": {
+            "bsonType": "date"
+          },
+          "descripcion": {
+            "bsonType": "string"
+          },
+          "emprendedor": {
+            "bsonType": "object",
+            "properties": {
+              "correo": {
+                "bsonType": "string"
+              },
+              "id_usuario_sql": {
+                "bsonType": "int"
+              },
+              "nombre_usuario": {
+                "bsonType": "string"
+              }
+            },
+            "required": [
+              "correo",
+              "id_usuario_sql",
+              "nombre_usuario"
+            ]
+          },
+          "estado": {
+            "bsonType": "string"
+          },
+          "id_emprendimiento_sql": {
+            "bsonType": "int"
+          },
+          "logo_url": {
+            "bsonType": "string"
+          },
+          "metricas": {
+            "bsonType": "object",
+            "properties": {
+              "calificacion_promedio": {
+                "bsonType": [
+                  "double",
+                  "int"
+                ]
+              },
+              "ingresos_acumulados": {
+                "bsonType": "decimal"
+              },
+              "pedidos_por_mes": {
+                "bsonType": "array",
+                "items": {
+                  "bsonType": "object",
+                  "properties": {
+                    "mes": {
+                      "bsonType": "string"
+                    },
+                    "total": {
+                      "bsonType": "int"
+                    }
+                  },
+                  "required": [
+                    "mes",
+                    "total"
+                  ]
+                }
+              },
+              "productos_mas_vendidos": {
+                "bsonType": "array",
+                "items": {
+                  "bsonType": "object",
+                  "properties": {
+                    "ingresos": {
+                      "bsonType": "decimal"
+                    },
+                    "nombre": {
+                      "bsonType": "string"
+                    },
+                    "producto_id": {
+                      "bsonType": "objectId"
+                    },
+                    "unidades_vendidas": {
+                      "bsonType": "int"
+                    }
+                  },
+                  "required": [
+                    "ingresos",
+                    "nombre",
+                    "producto_id",
+                    "unidades_vendidas"
+                  ]
+                }
+              },
+              "suma_puntuaciones": {
+                "bsonType": "int"
+              },
+              "total_calificaciones": {
+                "bsonType": "int"
+              },
+              "total_pedidos": {
+                "bsonType": "int"
+              }
+            },
+            "required": [
+              "calificacion_promedio",
+              "ingresos_acumulados",
+              "pedidos_por_mes",
+              "productos_mas_vendidos",
+              "suma_puntuaciones",
+              "total_calificaciones",
+              "total_pedidos"
+            ]
+          },
+          "nombre": {
+            "bsonType": "string"
+          },
+          "nombre_emprendimiento": {
+            "bsonType": "string"
+          },
+          "productos": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "object",
+              "properties": {
+                "_id": {
+                  "bsonType": "objectId"
+                },
+                "created_at": {
+                  "bsonType": "date"
+                },
+                "descripcion": {
+                  "bsonType": "string"
+                },
+                "estado": {
+                  "bsonType": "string"
+                },
+                "id_producto_sql": {
+                  "bsonType": "int"
+                },
+                "imagenes": {
+                  "bsonType": "array",
+                  "items": {
+                    "bsonType": "string"
+                  }
+                },
+                "nombre": {
+                  "bsonType": "string"
+                },
+                "precio": {
+                  "bsonType": "decimal"
+                },
+                "stock_disponible": {
+                  "bsonType": "int"
+                },
+                "updated_at": {
+                  "bsonType": "date"
+                }
+              },
+              "required": [
+                "_id",
+                "created_at",
+                "descripcion",
+                "estado",
+                "id_producto_sql",
+                "imagenes",
+                "nombre",
+                "precio",
+                "stock_disponible",
+                "updated_at"
+              ]
+            }
+          },
+          "semestre": {
+            "bsonType": "object",
+            "properties": {
+              "id_semestre_sql": {
+                "bsonType": "int"
+              },
+              "nombre": {
+                "bsonType": "string"
+              }
+            },
+            "required": [
+              "id_semestre_sql",
+              "nombre"
+            ]
+          },
+          "ultimas_calificaciones": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "object",
+              "properties": {
+                "calificacion_id": {
+                  "bsonType": "objectId"
+                },
+                "comentario": {
+                  "bsonType": "string"
+                },
+                "fecha": {
+                  "bsonType": "date"
+                },
+                "id_usuario_sql": {
+                  "bsonType": "int"
+                },
+                "nombre_usuario": {
+                  "bsonType": "string"
+                },
+                "puntuacion": {
+                  "bsonType": "int"
+                }
+              },
+              "required": [
+                "calificacion_id",
+                "comentario",
+                "fecha",
+                "id_usuario_sql",
+                "nombre_usuario",
+                "puntuacion"
+              ]
+            }
+          },
+          "updated_at": {
+            "bsonType": "date"
+          }
+        }
+      }
+    }
+  },
+  "relationships": [
+    {
+      "id": "b7a1d672-8353-47dc-b514-199c165721db",
+      "relationship": [
+        {
+          "ns": "Sid.Emprendimientos",
+          "fields": [
+            "ultimas_calificaciones",
+            "calificacion_id"
+          ],
+          "cardinality": 1
+        },
+        {
+          "ns": "Sid.Calificaciones",
+          "fields": [
+            "_id"
+          ],
+          "cardinality": 1
+        }
+      ],
+      "isInferred": true
+    },
+    {
+      "id": "e301d17c-cac2-483a-a323-873c39a836c8",
+      "relationship": [
+        {
+          "ns": "Sid.Calificaciones",
+          "fields": [
+            "emprendimiento_id"
+          ],
+          "cardinality": 1
+        },
+        {
+          "ns": "Sid.Emprendimientos",
+          "fields": [
+            "_id"
+          ],
+          "cardinality": 1
+        }
+      ],
+      "isInferred": true
+    }
+  ]
+}
